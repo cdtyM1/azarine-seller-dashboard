@@ -3,95 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Azarine Seller Dashboard</title>
+<title>Azarine Seller Dashboard V2</title>
+<meta name="theme-color" content="#17483d">
 <style>
 :root{
-  --bg:#f2f7f5;--card:#ffffff;--ink:#183a32;--muted:#6b7c76;--line:#dce8e3;
-  --accent:#2e6d5c;--accent2:#d9ece5;--warn:#9a6a21;--danger:#a83e3e;--good:#2f7a56;
+ --bg:#eef6f3;--card:#fff;--ink:#143a31;--muted:#687b74;--line:#d7e6e0;
+ --accent:#26705e;--accent2:#dff1ea;--good:#237551;--warn:#a96d17;--danger:#b23c3c;
+ --soft:#f7fbf9;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#edf6f2,#f7faf9);color:var(--ink)}
-header{padding:24px 18px;background:linear-gradient(135deg,#173f35,#2b6b5b);color:white}
-.wrap{max-width:1180px;margin:auto}
-header h1{margin:0 0 6px;font-size:28px}
-header p{margin:0;color:#d9eee7}
-.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;padding:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(20,58,49,.07)}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#eaf4f0 0,#f7faf9 55%,#edf6f2 100%);color:var(--ink)}
+header{background:linear-gradient(135deg,#123d33,#2e7c68);color:#fff;padding:26px 18px}
+.wrap{max-width:1280px;margin:auto}
+header h1{margin:0 0 6px;font-size:30px}
+header p{margin:0;color:#d9efe7}
+.badge{display:inline-block;margin-top:10px;padding:5px 9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:11px}
+main{padding:18px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(18,61,51,.07)}
 .card h2{margin:0 0 14px;font-size:18px}
-label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
-input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+.card h3{font-size:14px;margin:18px 0 10px}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.kpi{padding:15px;border-radius:16px;background:#f6faf8;border:1px solid var(--line)}
-.kpi span{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
-.kpi strong{font-size:22px}
-.good{color:var(--good)} .warn{color:var(--warn)} .danger{color:var(--danger)}
-.status{margin-top:12px;padding:12px 14px;border-radius:14px;font-weight:700}
-.status.good{background:#e7f5ee}.status.warn{background:#fff5e3}.status.danger{background:#fdeaea}
-.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi span{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+.kpi strong{font-size:21px}
+.hero-kpi{background:linear-gradient(135deg,#e5f3ed,#f9fcfb)}
+.status{margin-top:12px;padding:13px 14px;border-radius:14px;font-weight:800}
+.status.good{background:#e4f5ec;color:var(--good)}
+.status.warn{background:#fff4df;color:var(--warn)}
+.status.danger{background:#fde8e8;color:var(--danger)}
 .btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-button{border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
-button.secondary{background:#e7f1ed;color:var(--accent)}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-footer{padding:12px 18px 26px;text-align:center;color:var(--muted);font-size:12px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.row,.row3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}header h1{font-size:23px}}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:white;font:inherit;cursor:pointer}
+button.secondary{background:#e5f0ec;color:var(--accent)}
+button.ghost{background:#fff;color:var(--accent);border:1px solid var(--line)}
+.note{font-size:11px;color:var(--muted);line-height:1.5}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.market{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfdfc}
+.market h3{margin:0 0 10px;font-size:15px}
+.market .mini{font-size:12px;display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.market .mini:last-child{border-bottom:0}
+.table-wrap{overflow:auto;max-height:360px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:10px;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:#fff}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px 18px 28px}
+.sep{height:1px;background:var(--line);margin:16px 0}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.row,.row3,.compare{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}header h1{font-size:24px}main{padding:10px}.card{padding:14px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1>Azarine Seller Dashboard</h1>
-<p>Kalkulator harga jual, fee marketplace, diskon, margin, laba, dan simulasi bundling.</p>
+<h1>Azarine Seller Dashboard V2</h1>
+<p>Harga jual • fee marketplace • promo • target laba • bundling • perbandingan Shopee vs TikTok</p>
+<span class="badge">Semua nilai dapat diedit & tersimpan di browser</span>
 </div></header>
 
-<main class="wrap grid">
+<main class="wrap">
+<div class="grid">
 <section class="card">
-<h2>1. Pilih Produk & Biaya</h2>
+<h2>1. Produk & Biaya Dasar</h2>
 <div class="row">
 <div><label>Produk</label><select id="product"></select></div>
-<div><label>Harga referensi marketplace</label><input id="refPrice" type="number" value="0"></div>
+<div><label>Harga referensi marketplace</label><input id="refPrice" type="number" min="0"></div>
 </div>
 <div class="row">
-<div><label>Harga modal / HPP</label><input id="cost" type="number" value="25000"></div>
-<div><label>Biaya packing</label><input id="packing" type="number" value="1000"></div>
+<div><label>Harga modal / HPP</label><input id="cost" type="number" min="0" value="25000"></div>
+<div><label>Biaya packing / item</label><input id="packing" type="number" min="0" value="1000"></div>
 </div>
 <div class="row3">
-<div><label>Fee marketplace (%)</label><input id="fee" type="number" step="0.1" value="15"></div>
-<div><label>Diskon seller (%)</label><input id="discount" type="number" step="0.1" value="0"></div>
-<div><label>Target margin (%)</label><input id="targetMargin" type="number" step="0.1" value="25"></div>
+<div><label>Biaya iklan / order</label><input id="ads" type="number" min="0" value="0"></div>
+<div><label>Subsidi ongkir seller</label><input id="shipping" type="number" min="0" value="0"></div>
+<div><label>Biaya admin tetap / order</label><input id="fixedAdmin" type="number" min="0" value="0"></div>
+</div>
+
+<h3>Marketplace</h3>
+<div class="row">
+<div>
+<label>Platform aktif</label>
+<select id="platform">
+<option value="shopee">Shopee</option>
+<option value="tiktok">TikTok Shop</option>
+<option value="custom">Custom</option>
+</select>
+</div>
+<div><label>Fee marketplace aktif (%)</label><input id="fee" type="number" step="0.1" value="15"></div>
 </div>
 <div class="row">
-<div><label>Harga jual yang ingin diuji</label><input id="sellPrice" type="number" value="50000"></div>
-<div><label>Biaya iklan / order</label><input id="ads" type="number" value="0"></div>
+<div><label>Preset fee Shopee (%)</label><input id="shopeeFee" type="number" step="0.1" value="15"></div>
+<div><label>Preset fee TikTok Shop (%)</label><input id="tiktokFee" type="number" step="0.1" value="15"></div>
 </div>
+
+<h3>Promo & Target</h3>
+<div class="row3">
+<div><label>Diskon seller (%)</label><input id="discount" type="number" step="0.1" value="0"></div>
+<div><label>Voucher seller (Rp)</label><input id="voucher" type="number" min="0" value="0"></div>
+<div><label>Harga jual yang diuji</label><input id="sellPrice" type="number" min="0" value="50000"></div>
+</div>
+<div class="row">
+<div>
+<label>Mode target keuntungan</label>
+<select id="targetMode">
+<option value="margin">Margin (%)</option>
+<option value="rupiah">Laba bersih (Rp)</option>
+</select>
+</div>
+<div><label id="targetLabel">Target margin (%)</label><input id="targetValue" type="number" step="0.1" value="25"></div>
+</div>
+
 <div class="btnbar">
 <button id="useRecommended">Pakai harga rekomendasi</button>
-<button class="secondary" id="reset">Reset</button>
+<button class="secondary" id="savePreset">Simpan pengaturan</button>
+<button class="ghost" id="reset">Reset</button>
 </div>
-<p class="note">Semua persentase dapat kamu ubah. Fee aktual Shopee/TikTok dapat berbeda menurut program, kategori, voucher, atau promosi yang kamu ikuti.</p>
+<p class="note">Preset fee di atas adalah nilai kerja yang dapat kamu ubah sendiri. Fee nyata tiap akun/program/kategori bisa berbeda, jadi sesuaikan dengan biaya aktual di seller center.</p>
 </section>
 
 <section class="card">
-<h2>2. Hasil Perhitungan</h2>
+<h2>2. Hasil Utama</h2>
 <div class="kpis">
-<div class="kpi"><span>Harga bersih setelah diskon</span><strong id="netSell">Rp0</strong></div>
-<div class="kpi"><span>Fee marketplace</span><strong id="marketFee">Rp0</strong></div>
-<div class="kpi"><span>Laba bersih / item</span><strong id="profit">Rp0</strong></div>
+<div class="kpi hero-kpi"><span>Harga dibayar pembeli setelah diskon & voucher</span><strong id="netSell">Rp0</strong></div>
+<div class="kpi"><span>Total fee marketplace</span><strong id="marketFee">Rp0</strong></div>
+<div class="kpi"><span>Total biaya per order</span><strong id="totalCost">Rp0</strong></div>
+<div class="kpi hero-kpi"><span>Laba bersih / item</span><strong id="profit">Rp0</strong></div>
 <div class="kpi"><span>Margin aktual</span><strong id="margin">0%</strong></div>
 <div class="kpi"><span>Harga minimum impas</span><strong id="breakEven">Rp0</strong></div>
-<div class="kpi"><span>Harga rekomendasi</span><strong id="recommended">Rp0</strong></div>
+<div class="kpi hero-kpi"><span>Harga rekomendasi</span><strong id="recommended">Rp0</strong></div>
+<div class="kpi"><span>Harga coret saran (+20%)</span><strong id="strikePrice">Rp0</strong></div>
 </div>
 <div id="status" class="status good">AMAN</div>
+<div class="sep"></div>
+<h3>Indikator</h3>
+<p class="note">RUGI = laba negatif • TIPIS = laba positif tetapi di bawah target • AMAN = target tercapai • BAGUS = margin minimal 5 poin di atas target.</p>
 </section>
 
 <section class="card">
-<h2>3. Simulasi Bundling</h2>
-<div class="row">
-<div><label>Jumlah item dalam bundle</label><input id="bundleQty" type="number" min="2" value="2"></div>
+<h2>3. Promo & Bundling</h2>
+<div class="row3">
+<div><label>Jumlah item bundle</label><input id="bundleQty" type="number" min="2" value="2"></div>
 <div><label>Diskon bundle (%)</label><input id="bundleDisc" type="number" step="0.1" value="5"></div>
+<div><label>Buy 1 Get 1?</label><select id="bogo"><option value="no">Tidak</option><option value="yes">Ya</option></select></div>
 </div>
 <div class="kpis">
 <div class="kpi"><span>Harga normal bundle</span><strong id="bundleNormal">Rp0</strong></div>
@@ -99,10 +154,32 @@ footer{padding:12px 18px 26px;text-align:center;color:var(--muted);font-size:12p
 <div class="kpi"><span>Laba bersih bundle</span><strong id="bundleProfit">Rp0</strong></div>
 <div class="kpi"><span>Margin bundle</span><strong id="bundleMargin">0%</strong></div>
 </div>
+<div id="bundleStatus" class="status good">AMAN</div>
 </section>
 
 <section class="card">
-<h2>4. Database Produk</h2>
+<h2>4. Shopee vs TikTok Shop</h2>
+<div class="compare">
+<div class="market">
+<h3>Shopee</h3>
+<div class="mini"><span>Fee preset</span><strong id="cmpShopeeFee">0%</strong></div>
+<div class="mini"><span>Laba / item</span><strong id="cmpShopeeProfit">Rp0</strong></div>
+<div class="mini"><span>Margin</span><strong id="cmpShopeeMargin">0%</strong></div>
+<div class="mini"><span>Harga impas</span><strong id="cmpShopeeBE">Rp0</strong></div>
+</div>
+<div class="market">
+<h3>TikTok Shop</h3>
+<div class="mini"><span>Fee preset</span><strong id="cmpTiktokFee">0%</strong></div>
+<div class="mini"><span>Laba / item</span><strong id="cmpTiktokProfit">Rp0</strong></div>
+<div class="mini"><span>Margin</span><strong id="cmpTiktokMargin">0%</strong></div>
+<div class="mini"><span>Harga impas</span><strong id="cmpTiktokBE">Rp0</strong></div>
+</div>
+</div>
+<p class="note" id="bestPlatform"></p>
+</section>
+
+<section class="card" style="grid-column:1/-1">
+<h2>5. Database Produk</h2>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Produk</th><th>Kategori</th><th>Ukuran</th><th>Harga Referensi</th></tr></thead>
@@ -110,70 +187,150 @@ footer{padding:12px 18px 26px;text-align:center;color:var(--muted);font-size:12p
 </table>
 </div>
 </section>
+</div>
 </main>
 
-<footer>Azarine Seller Dashboard • data harga referensi dapat diperbarui kapan saja</footer>
+<footer>Azarine Seller Dashboard V2 • kalkulasi berjalan langsung di browser</footer>
 
 <script>
-const products = [{"name": "Hydrasoothe Sunscreen Gel SPF45 PA++++", "category": "Sunscreen", "size": "30/50/110 ml", "referencePrice": 40000.0}, {"name": "Calm My Acne Sunscreen Moisturiser SPF35 PA+++", "category": "Sunscreen", "size": "40 ml", "referencePrice": 29000.0}, {"name": "Cicamide Barrier Sunscreen Moisturiser SPF35 PA+++", "category": "Sunscreen", "size": "40 ml", "referencePrice": 29000.0}, {"name": "Hydramax-C Sunscreen Serum SPF50 PA++++", "category": "Sunscreen", "size": "40 ml", "referencePrice": 56500.0}, {"name": "Acne Gentle Cleansing Foam", "category": "Cleanser", "size": "75 ml", "referencePrice": 31750.0}, {"name": "Facial Foam All Variant", "category": "Cleanser", "size": "Varian", "referencePrice": 32750.0}, {"name": "Toner Sejuta Umat", "category": "Toner", "size": "90 ml", "referencePrice": 56000.0}, {"name": "Acne Spot Serum", "category": "Serum", "size": "20 ml", "referencePrice": 28750.0}, {"name": "Niacinamide 5% + Moisture Sepiwhite Serum", "category": "Serum", "size": "20 ml", "referencePrice": 48000.0}, {"name": "AHA-BHA-PHA Peeling Serum", "category": "Serum", "size": "20 ml", "referencePrice": 38000.0}, {"name": "Brightening C-Glow Serum", "category": "Serum", "size": "20 ml", "referencePrice": 46050.0}, {"name": "Barrier Moisturizer Series", "category": "Moisturizer", "size": "30 g", "referencePrice": 60750.0}, {"name": "Oil Free Brightening Daily Moisturizer", "category": "Moisturizer", "size": "40 ml", "referencePrice": 59000.0}, {"name": "Glowkiss Sunscreen Lip Balm SPF35 PA+++", "category": "Lip Care", "size": "3 g", "referencePrice": 58750.0}, {"name": "Tinted Lippie Cake Lip Tint", "category": "Makeup - Lip", "size": "2.9 ml", "referencePrice": 46300.0}, {"name": "Mattelite Lock Lipstick", "category": "Makeup - Lip", "size": "4 g", "referencePrice": 61500.0}, {"name": "Body Guard Moisturizer Sunscreen Serum SPF50 PA++++", "category": "Body Care", "size": "100 ml", "referencePrice": 65000.0}];
-
+const products=[{"name": "Hydrasoothe Sunscreen Gel SPF45 PA++++", "category": "Sunscreen", "size": "30/50/110 ml", "referencePrice": 40000.0}, {"name": "Calm My Acne Sunscreen Moisturiser SPF35 PA+++", "category": "Sunscreen", "size": "40 ml", "referencePrice": 29000.0}, {"name": "Cicamide Barrier Sunscreen Moisturiser SPF35 PA+++", "category": "Sunscreen", "size": "40 ml", "referencePrice": 29000.0}, {"name": "Hydramax-C Sunscreen Serum SPF50 PA++++", "category": "Sunscreen", "size": "40 ml", "referencePrice": 56500.0}, {"name": "Acne Gentle Cleansing Foam", "category": "Cleanser", "size": "75 ml", "referencePrice": 31750.0}, {"name": "Facial Foam All Variant", "category": "Cleanser", "size": "Varian", "referencePrice": 32750.0}, {"name": "Toner Sejuta Umat", "category": "Toner", "size": "90 ml", "referencePrice": 56000.0}, {"name": "Acne Spot Serum", "category": "Serum", "size": "20 ml", "referencePrice": 28750.0}, {"name": "Niacinamide 5% + Moisture Sepiwhite Serum", "category": "Serum", "size": "20 ml", "referencePrice": 48000.0}, {"name": "AHA-BHA-PHA Peeling Serum", "category": "Serum", "size": "20 ml", "referencePrice": 38000.0}, {"name": "Brightening C-Glow Serum", "category": "Serum", "size": "20 ml", "referencePrice": 46050.0}, {"name": "Barrier Moisturizer Series", "category": "Moisturizer", "size": "30 g", "referencePrice": 60750.0}, {"name": "Oil Free Brightening Daily Moisturizer", "category": "Moisturizer", "size": "40 ml", "referencePrice": 59000.0}, {"name": "Glowkiss Sunscreen Lip Balm SPF35 PA+++", "category": "Lip Care", "size": "3 g", "referencePrice": 58750.0}, {"name": "Tinted Lippie Cake Lip Tint", "category": "Makeup - Lip", "size": "2.9 ml", "referencePrice": 46300.0}, {"name": "Mattelite Lock Lipstick", "category": "Makeup - Lip", "size": "4 g", "referencePrice": 61500.0}, {"name": "Body Guard Moisturizer Sunscreen Serum SPF50 PA++++", "category": "Body Care", "size": "100 ml", "referencePrice": 65000.0}];
 const el=id=>document.getElementById(id);
-const rupiah=n=>"Rp"+Math.round(Number(n||0)).toLocaleString("id-ID");
+const rp=n=>"Rp"+Math.round(Number(n||0)).toLocaleString("id-ID");
+const num=id=>+el(id).value||0;
 
-function populate(){
-  el("product").innerHTML = `<option value="">Pilih produk</option>` + products.map((p,i)=>`<option value="${i}">${p.name} — ${p.size}</option>`).join("");
-  el("productRows").innerHTML = products.map(p=>`<tr><td>${p.name}</td><td>${p.category}</td><td>${p.size}</td><td>${rupiah(p.referencePrice)}</td></tr>`).join("");
+function initProducts(){
+ el("product").innerHTML='<option value="">Pilih produk</option>'+products.map((p,i)=>`<option value="${i}">${p.name} — ${p.size}</option>`).join("");
+ el("productRows").innerHTML=products.map(p=>`<tr><td>${p.name}</td><td>${p.category}</td><td>${p.size}</td><td>${rp(p.referencePrice)}</td></tr>`).join("");
 }
-function recommendedPrice(cost, packing, ads, feePct, discountPct, targetMarginPct){
-  const fixed = cost + packing + ads;
-  const fee = feePct/100, disc = discountPct/100, margin = targetMarginPct/100;
-  const denom = (1-disc)*(1-fee-margin);
-  if(denom<=0) return 0;
-  return fixed/denom;
+
+function economics(feePct, sellPrice){
+ const cost=num("cost"), packing=num("packing"), ads=num("ads"), shipping=num("shipping"), fixed=num("fixedAdmin");
+ const disc=num("discount")/100, voucher=num("voucher");
+ const buyer=Math.max(0,sellPrice*(1-disc)-voucher);
+ const fee=buyer*(feePct/100);
+ const fixedCosts=cost+packing+ads+shipping+fixed;
+ const profit=buyer-fee-fixedCosts;
+ const margin=buyer>0?profit/buyer*100:0;
+ const denom=(1-disc)*(1-feePct/100);
+ const be=denom>0?(fixedCosts+voucher*(1-feePct/100))/denom:0;
+ return {buyer,fee,fixedCosts,profit,margin,be};
+}
+function calcRecommended(){
+ const fee=num("fee")/100, disc=num("discount")/100, voucher=num("voucher");
+ const fixed=num("cost")+num("packing")+num("ads")+num("shipping")+num("fixedAdmin");
+ const mode=el("targetMode").value, target=num("targetValue");
+ let denom=(1-disc)*(1-fee);
+ if(mode==="margin"){
+   denom=(1-disc)*(1-fee-target/100);
+   if(denom<=0)return 0;
+   return (fixed + voucher*(1-fee))/denom;
+ } else {
+   if(denom<=0)return 0;
+   return (fixed + target + voucher*(1-fee))/denom;
+ }
+}
+function calcBundle(){
+ const q=Math.max(2,num("bundleQty")), disc=num("bundleDisc")/100, bogo=el("bogo").value==="yes";
+ const sell=num("sellPrice"), fee=num("fee")/100;
+ const effectivePaidQty=bogo?Math.max(1,Math.ceil(q/2)):q;
+ const promo=(sell*effectivePaidQty)*(1-disc);
+ const itemCost=num("cost")+num("packing")+num("ads")+num("shipping");
+ const totalCost=itemCost*q+num("fixedAdmin");
+ const mf=promo*fee;
+ const profit=promo-mf-totalCost;
+ const margin=promo>0?profit/promo*100:0;
+ el("bundleNormal").textContent=rp(sell*q);
+ el("bundlePromo").textContent=rp(promo);
+ el("bundleProfit").textContent=rp(profit);
+ el("bundleMargin").textContent=margin.toFixed(1)+"%";
+ const bs=el("bundleStatus");
+ if(profit<0){bs.textContent="RUGI — bundling ini merugikan";bs.className="status danger";}
+ else if(margin<10){bs.textContent="TIPIS — laba bundle sangat kecil";bs.className="status warn";}
+ else{bs.textContent="AMAN — bundle masih menghasilkan laba";bs.className="status good";}
+}
+function compare(){
+ const sell=num("sellPrice"), sf=num("shopeeFee"), tf=num("tiktokFee");
+ const s=economics(sf,sell), t=economics(tf,sell);
+ el("cmpShopeeFee").textContent=sf.toFixed(1)+"%";
+ el("cmpShopeeProfit").textContent=rp(s.profit);
+ el("cmpShopeeMargin").textContent=s.margin.toFixed(1)+"%";
+ el("cmpShopeeBE").textContent=rp(s.be);
+ el("cmpTiktokFee").textContent=tf.toFixed(1)+"%";
+ el("cmpTiktokProfit").textContent=rp(t.profit);
+ el("cmpTiktokMargin").textContent=t.margin.toFixed(1)+"%";
+ el("cmpTiktokBE").textContent=rp(t.be);
+ let msg="Dengan input saat ini, ";
+ if(Math.abs(s.profit-t.profit)<1) msg+="hasil Shopee dan TikTok Shop sama.";
+ else msg+=(s.profit>t.profit?"Shopee":"TikTok Shop")+" memberi estimasi laba lebih tinggi.";
+ el("bestPlatform").textContent=msg;
 }
 function calc(){
-  const cost=+el("cost").value||0, packing=+el("packing").value||0, ads=+el("ads").value||0;
-  const feePct=+el("fee").value||0, discPct=+el("discount").value||0, target=+el("targetMargin").value||0;
-  const sell=+el("sellPrice").value||0;
-  const net=sell*(1-discPct/100);
-  const fee=net*(feePct/100);
-  const profit=net-fee-cost-packing-ads;
-  const margin=net>0 ? profit/net*100 : 0;
-  const breakEven=(cost+packing+ads)/((1-discPct/100)*(1-feePct/100 || 1));
-  const rec=recommendedPrice(cost,packing,ads,feePct,discPct,target);
-  el("netSell").textContent=rupiah(net);
-  el("marketFee").textContent=rupiah(fee);
-  el("profit").textContent=rupiah(profit);
-  el("margin").textContent=margin.toFixed(1)+"%";
-  el("breakEven").textContent=rupiah(breakEven);
-  el("recommended").textContent=rupiah(Math.ceil(rec/500)*500);
+ const sell=num("sellPrice"), feePct=num("fee");
+ const e=economics(feePct,sell);
+ el("netSell").textContent=rp(e.buyer);
+ el("marketFee").textContent=rp(e.fee);
+ el("totalCost").textContent=rp(e.fixedCosts);
+ el("profit").textContent=rp(e.profit);
+ el("margin").textContent=e.margin.toFixed(1)+"%";
+ el("breakEven").textContent=rp(e.be);
+ const rec=calcRecommended();
+ const rounded=rec?Math.ceil(rec/500)*500:0;
+ el("recommended").textContent=rp(rounded);
+ el("strikePrice").textContent=rp(Math.ceil((rounded*1.2)/500)*500);
 
-  const st=el("status");
-  if(profit<0){st.textContent="RUGI — harga jual di bawah biaya";st.className="status danger";}
-  else if(margin<target){st.textContent=`PERLU NAIKKAN HARGA — target ${target}% belum tercapai`;st.className="status warn";}
-  else{st.textContent="AMAN — target margin tercapai";st.className="status good";}
-
-  const q=Math.max(2,+el("bundleQty").value||2);
-  const bd=+el("bundleDisc").value||0;
-  const normal=sell*q;
-  const promo=normal*(1-bd/100);
-  const bundleFee=promo*(feePct/100);
-  const bundleProfit=promo-bundleFee-(cost+packing+ads)*q;
-  const bundleMargin=promo>0?bundleProfit/promo*100:0;
-  el("bundleNormal").textContent=rupiah(normal);
-  el("bundlePromo").textContent=rupiah(promo);
-  el("bundleProfit").textContent=rupiah(bundleProfit);
-  el("bundleMargin").textContent=bundleMargin.toFixed(1)+"%";
+ const st=el("status"), mode=el("targetMode").value, target=num("targetValue");
+ let achieved = mode==="margin" ? e.margin>=target : e.profit>=target;
+ let great = mode==="margin" ? e.margin>=target+5 : e.profit>=target*1.25;
+ if(e.profit<0){st.textContent="RUGI — harga jual di bawah total biaya";st.className="status danger";}
+ else if(!achieved){st.textContent="TIPIS — target keuntungan belum tercapai";st.className="status warn";}
+ else if(great){st.textContent="BAGUS — keuntungan melampaui target";st.className="status good";}
+ else{st.textContent="AMAN — target keuntungan tercapai";st.className="status good";}
+ calcBundle();compare();
 }
-document.addEventListener("input",calc);
+
+function applyPlatform(){
+ const p=el("platform").value;
+ if(p==="shopee")el("fee").value=el("shopeeFee").value;
+ else if(p==="tiktok")el("fee").value=el("tiktokFee").value;
+ calc();
+}
+function save(){
+ const ids=["cost","packing","ads","shipping","fixedAdmin","shopeeFee","tiktokFee","discount","voucher","sellPrice","targetMode","targetValue","bundleQty","bundleDisc","bogo","platform","fee"];
+ const obj={};ids.forEach(id=>obj[id]=el(id).value);
+ localStorage.setItem("azarine-dashboard-v2",JSON.stringify(obj));
+ alert("Pengaturan tersimpan di browser ini.");
+}
+function load(){
+ try{
+  const obj=JSON.parse(localStorage.getItem("azarine-dashboard-v2")||"{}");
+  Object.entries(obj).forEach(([k,v])=>{if(el(k))el(k).value=v});
+ }catch(e){}
+}
+function reset(){
+ localStorage.removeItem("azarine-dashboard-v2");
+ ["cost","packing","ads","shipping","fixedAdmin","discount","voucher","sellPrice","targetValue","bundleQty","bundleDisc","shopeeFee","tiktokFee"].forEach(()=>{});
+ el("cost").value=25000;el("packing").value=1000;el("ads").value=0;el("shipping").value=0;el("fixedAdmin").value=0;
+ el("discount").value=0;el("voucher").value=0;el("sellPrice").value=50000;el("targetMode").value="margin";el("targetValue").value=25;
+ el("bundleQty").value=2;el("bundleDisc").value=5;el("bogo").value="no";el("shopeeFee").value=15;el("tiktokFee").value=15;el("platform").value="shopee";el("fee").value=15;calc();
+}
+
+initProducts();load();
 el("product").addEventListener("change",()=>{
-  const p=products[+el("product").value];
-  if(p){el("refPrice").value=p.referencePrice||0;if(!el("sellPrice").value||+el("sellPrice").value===50000)el("sellPrice").value=p.referencePrice||50000}
-  calc();
+ const p=products[+el("product").value];
+ if(p){el("refPrice").value=p.referencePrice||0;el("sellPrice").value=p.referencePrice||0}
+ calc();
 });
-el("useRecommended").onclick=()=>{const val=el("recommended").textContent.replace(/\D/g,"");el("sellPrice").value=val;calc();}
-el("reset").onclick=()=>{el("cost").value=25000;el("packing").value=1000;el("fee").value=15;el("discount").value=0;el("targetMargin").value=25;el("sellPrice").value=50000;el("ads").value=0;el("bundleQty").value=2;el("bundleDisc").value=5;calc();}
-populate();calc();
+el("platform").addEventListener("change",applyPlatform);
+el("shopeeFee").addEventListener("input",()=>{if(el("platform").value==="shopee")el("fee").value=el("shopeeFee").value;calc()});
+el("tiktokFee").addEventListener("input",()=>{if(el("platform").value==="tiktok")el("fee").value=el("tiktokFee").value;calc()});
+el("targetMode").addEventListener("change",()=>{el("targetLabel").textContent=el("targetMode").value==="margin"?"Target margin (%)":"Target laba bersih (Rp)";calc()});
+document.addEventListener("input",e=>{if(e.target.id!=="shopeeFee"&&e.target.id!=="tiktokFee")calc()});
+document.addEventListener("change",e=>{if(["product","platform","targetMode"].includes(e.target.id))return;calc()});
+el("useRecommended").onclick=()=>{const v=el("recommended").textContent.replace(/\D/g,"");el("sellPrice").value=v;calc()};
+el("savePreset").onclick=save;
+el("reset").onclick=reset;
+el("targetLabel").textContent=el("targetMode").value==="margin"?"Target margin (%)":"Target laba bersih (Rp)";
+applyPlatform();calc();
 </script>
 </body>
 </html>
